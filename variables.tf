@@ -40,6 +40,9 @@ Optional:
             - date (optional)
             - days (optional)
             - storage_class (required)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -89,6 +92,10 @@ EOT
         storage_class = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

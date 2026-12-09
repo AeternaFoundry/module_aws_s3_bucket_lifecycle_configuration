@@ -75,5 +75,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "s3_bucket_lifecycle_configurat
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
